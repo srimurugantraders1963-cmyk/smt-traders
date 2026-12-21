@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sri Murugan Traders | Turmeric, seed and pulse supply from Gundlupet</title>
+<meta name="description" content="Sri Murugan Traders, Terakanambi. Turmeric, sunflower seed, horse gram, black-eyed pea and jowar, bought from farmers and delivered across India since 1998." />
+<meta name="theme-color" content="#070b1c" />
+<link rel="icon" href="images/smt-logo.png" type="image/png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;900&family=Hind:wght@400;600&family=Noto+Sans+Kannada:wght@400;600;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body class="intro">
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="cur" aria-hidden="true"></div>
+<div class="intro-cap" aria-hidden="true">Sri Murugan Traders</div>
+
+<header class="bar">
+  <a class="logo" href="#top" aria-label="Sri Murugan Traders, back to top"><img src="images/smt-logo.png" alt="" width="105" height="40" onerror="this.remove()" /><span>Sri Murugan Traders</span></a>
+  <nav id="mainNav" aria-label="Main">
+    <a href="#about">About</a><a href="#explore">Products</a><a href="#industries">Industries</a><a href="#quote">Get a price</a><a href="#contact">Contact</a>
+    <a class="nav-call" href="tel:+917619355182">Call now</a>
+  </nav>
+  <div class="tools"><button class="tool" id="lang" type="button" aria-label="Switch language">ಕನ್ನಡ</button><button class="tool" id="theme" type="button" aria-label="Switch colour mode">Dark</button></div>
+  <a class="call mag" href="tel:+917619355182">Call now</a>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+
+<main id="top">
+  <section class="hero" data-shape="wave">
+    <div class="hero-copy">
+    <p class="kicker">Terakanambi, Gundlupet Taluk &middot; since 1998</p>
+    <h1>Turmeric, seed and pulses, from the farms around Gundlupet.</h1>
+    <p class="lead">Turmeric, seed and pulses bought from the farms around us and shipped to mills and makers across India.</p>
+    <div class="row"><a class="talk-btn mag" id="talkBtn" href="#contact"><span>Talk to us</span><i aria-hidden="true">→</i></a></div>
+    <dl class="stats"><div><dt>Years in business</dt><dd data-to="years">28</dd></div><div><dt>Crops supplied</dt><dd data-to="5">5</dd></div></dl>
+    </div>
+    <div class="stamp-wrap">
+      <div class="stamp" role="img" aria-label="Sri Murugan Traders, Terakanambi 571123, since 1998">
+        <div class="stamp-ink">
+          <span class="stamp-big">Sri</span><span class="stamp-big">Murugan</span><span class="stamp-big">Traders</span>
+          <span class="stamp-rule"></span>
+          <span class="stamp-small"><span>Terakanambi</span><span>571123</span></span>
+          <span class="stamp-small"><span>Karnataka</span><span>Since 1998</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="tunnel-sec" data-shape="helix" aria-labelledby="t0">
+    <div class="about-head">
+      <p class="kicker">About us</p>
+      <h2 id="t0">Sri Murugan Traders welcomes you.</h2>
+    </div>
+    <div class="stage" id="aboutStage">
+      <canvas id="tunnelCanvas" aria-hidden="true"></canvas>
+      <div class="about-cards">
+        <p class="about-p">Sri Murugan Traders is a supplier company founded by Mr. Dharma Raj V E (Sundar Raj) in Terakanambi, Gundlupet Taluk, Karnataka, India. We are professional suppliers of turmeric, sunflower seeds, pulses and grains, with a focus on quality, safety and timely delivery.</p>
+        <p class="about-p">With over two decades of experience, we understand the business well. We are passionate professionals with a hands-on approach, and we work to keep our promise and deliver satisfaction. We guarantee the best quality in our products because sourcing, packaging and delivery all take place at our company.</p>
+      </div>
+      <div class="tunnel-cursor" id="tunnelCursor" aria-hidden="true">Hold to fly faster</div>
+    </div>
+  </section>
+
+  <section id="explore" class="sec" data-shape="torus" aria-labelledby="t1">
+    <h2 id="t1">What we supply</h2>
+    <div class="mc" id="mc" role="group" aria-label="Our products"></div>
+    <div class="explore">
+      <div class="hud" id="hud" role="tabpanel" aria-live="polite">
+        <p class="hud-n" id="hn"></p>
+        <h3 id="hname"></h3>
+        <p id="hdesc"></p>
+        <dl><div><dt>Goes to</dt><dd id="hbuy"></dd></div><div><dt>Bought from</dt><dd>Farmers around Terakanambi and Gundlupet</dd></div><div><dt>Packed in</dt><dd>Jute, polypropylene or multi-layer paper bags</dd></div></dl>
+        <a class="btn ghost" id="hreq" href="#quote">Request a sample</a>
+      </div>
+    </div>
+    <p class="note">Need something else? We trade other pulses and grains through the season. <a href="tel:+917619355182">Call and ask.</a></p>
+  </section>
+
+  <section id="industries" class="sec short" data-shape="wave" aria-labelledby="t5">
+    <h2 id="t5">Who we supply</h2>
+    <ul class="cards" role="list">
+      <li><h3>Spice millers</h3><p class="pills"><span>Turmeric</span></p></li>
+      <li><h3>Oleoresin and pharma makers</h3><p class="pills"><span>Turmeric</span></p></li>
+      <li><h3>Oil mills</h3><p class="pills"><span>Sunflower seed</span></p></li>
+      <li><h3>Snack, bakery and nutrition-bar makers</h3><p class="pills"><span>Sunflower seed</span></p></li>
+      <li><h3>Flour mills</h3><p class="pills"><span>Jowar</span></p></li>
+      <li><h3>Wholesalers and food makers</h3><p class="pills"><span>Horse gram</span><span>Black-eyed pea</span></p></li>
+    </ul>
+  </section>
+
+  <section id="journey" class="sec" data-shape="helix" aria-labelledby="t2">
+    <h2 id="t2">Farm to your door</h2>
+    <div class="track"><i id="fill"></i>
+      <ol>
+        <li><h3>We buy from farmers</h3><p>Straight from growers around Terakanambi and Gundlupet, so we know where every lot came from.</p></li>
+        <li><h3>We pack to your order</h3><p>Jute, polypropylene, or multi-layer paper bags with an inner liner that keeps spices fresh and dry on long trips.</p></li>
+        <li><h3>We deliver on time</h3><p>Sourcing, packing and dispatch all happen at our place, so nothing waits on a middleman.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="quote" class="sec" data-shape="wave" aria-labelledby="t3">
+    <h2 id="t3">Get a price in one message</h2>
+    <p class="lead2">Pick what you need. We write the message and open WhatsApp for you.</p>
+    <div class="builder">
+      <fieldset><legend>Your details</legend><div class="two"><input id="qm" type="text" placeholder="Your name" aria-label="Your name" /><input id="qo" type="text" placeholder="Company" aria-label="Company" /></div></fieldset>
+      <fieldset><legend>Product</legend><div class="chips" id="cp"></div></fieldset>
+      <fieldset><legend>Quantity</legend><div class="qty"><input id="qn" type="number" min="1" value="10" aria-label="Quantity" /><select id="qu" aria-label="Unit"><option>quintal</option><option>tonne</option><option>kg</option></select></div></fieldset>
+      <fieldset><legend>Packing</legend><div class="chips" id="ck"></div></fieldset>
+      <fieldset><legend>Deliver to</legend><input id="qc" type="text" placeholder="Your city" aria-label="City" /></fieldset>
+      <fieldset><legend>Notes</legend><input id="qt" type="text" placeholder="Notes (optional)" aria-label="Notes" /></fieldset>
+      <div class="preview"><p id="pv"></p><a id="send" class="btn mag" target="_blank" rel="noopener" href="#">Send on WhatsApp</a></div>
+    </div>
+  </section>
+
+  <section id="contact" class="sec short" data-shape="torus" aria-labelledby="t4">
+    <h2 id="t4">Talk to us</h2>
+    <p class="lead2">The quickest way to get a price is a phone call or a WhatsApp message.</p>
+    <ul class="talk" role="list">
+      <li><a class="trow" href="tel:+917619355182"><span class="k">Call</span><span class="big">+91 76193 55182<span class="sub">Kishore Kumar S</span></span><span class="arr" aria-hidden="true">→</span></a></li>
+      <li><a class="trow" href="https://wa.me/917619355182" target="_blank" rel="noopener"><span class="k">WhatsApp</span><span class="big">Send a message<span class="sub">+91 76193 55182</span></span><span class="arr" aria-hidden="true">→</span></a></li>
+      <li><a class="trow" href="mailto:srimurugan1963@gmail.com"><span class="k">Email</span><span class="big em">srimurugan1963@gmail.com</span><span class="arr" aria-hidden="true">→</span></a></li>
+      <li><a class="trow" href="https://www.google.com/maps/search/?api=1&query=Terakanambi%2C%20Gundlupet%2C%20Karnataka%20571123" target="_blank" rel="noopener"><span class="k">Visit</span><span class="big">Terakanambi, Gundlupet<span class="sub">Sri Murugan Traders, Lingayth Street, Terakanambi, Gundlupet Taluk, Karnataka 571123</span></span><span class="arr" aria-hidden="true">→</span></a></li>
+    </ul>
+    <p class="biz">GSTIN 29AHSPL9609F1ZP</p>
+  </section>
+</main>
+<footer class="foot">&copy; <span id="yr">2026</span> Sri Murugan Traders, Terakanambi</footer>
+<a class="wa-float mag" href="https://wa.me/917619355182" target="_blank" rel="noopener">WhatsApp</a>
+<script src="script.js" defer></script>
+<script type="module" src="tunnel.js"></script>
+</body>
+</html>
