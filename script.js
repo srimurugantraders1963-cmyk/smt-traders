@@ -72,6 +72,11 @@ document.querySelectorAll("[data-shape]").forEach((s) =>
 
 /* ---------- Kannada text (matched against the English text on the page) ---------- */
 const KN = {
+    "Where we supply": "ನಾವು ಪೂರೈಸುವ ಸ್ಥಳಗಳು", "From Terakanambi to seven states.": "ತೇರಕಣಾಂಬಿಯಿಂದ ಏಳು ರಾಜ್ಯಗಳಿಗೆ.", "Terakanambi, Karnataka": "ತೇರಕಣಾಂಬಿ, ಕರ್ನಾಟಕ",
+    "Kerala": "ಕೇರಳ", "Karnataka": "ಕರ್ನಾಟಕ", "Telangana": "ತೆಲಂಗಾಣ", "Gujarat": "ಗುಜರಾತ್", "Maharashtra": "ಮಹಾರಾಷ್ಟ್ರ",
+    "Delivery": "ವಿತರಣೆ", "Where we deliver": "ನಾವು ತಲುಪಿಸುವ ಸ್ಥಳಗಳು",
+    "From Terakanambi to buyers across India. Routes shown: Tamil Nadu and Andhra Pradesh.": "ತೇರಕಣಾಂಬಿಯಿಂದ ದೇಶಾದ್ಯಂತ ಖರೀದಿದಾರರಿಗೆ. ಈಗ ತೋರಿಸಿರುವ ಮಾರ್ಗಗಳು: ತಮಿಳುನಾಡು ಮತ್ತು ಆಂಧ್ರಪ್ರದೇಶ.",
+    "Terakanambi": "ತೇರಕಣಾಂಬಿ", "Tamil Nadu": "ತಮಿಳುನಾಡು", "Andhra Pradesh": "ಆಂಧ್ರಪ್ರದೇಶ", "Drag to turn the map.": "ನಕ್ಷೆಯನ್ನು ತಿರುಗಿಸಲು ಎಳೆಯಿರಿ.",
     "About us": "ನಮ್ಮ ಬಗ್ಗೆ", "Hold to fly faster": "ವೇಗವಾಗಿ ಹಾರಲು ಒತ್ತಿ ಹಿಡಿಯಿರಿ",
     "The quickest way to get a price is a phone call or a WhatsApp message.": "ಬೆಲೆ ತಿಳಿಯಲು ಅತ್ಯಂತ ವೇಗದ ದಾರಿ ಫೋನ್ ಕರೆ ಅಥವಾ ವಾಟ್ಸಾಪ್ ಸಂದೇಶ.",
     "Call": "ಕರೆ", "Email": "ಇಮೇಲ್", "Visit": "ಭೇಟಿ", "Send a message": "ಸಂದೇಶ ಕಳುಹಿಸಿ", "Terakanambi, Gundlupet": "ತೇರಕಣಾಂಬಿ, ಗುಂಡ್ಲುಪೇಟೆ",
@@ -273,3 +278,7 @@ navLinks.forEach((a) => {
     }), { rootMargin: "-40% 0px -55% 0px" }).observe(sec)
 })
 new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) navLinks.forEach((l) => l.classList.remove("active")) }), { rootMargin: "-40% 0px -55% 0px" }).observe(document.querySelector(".hero"))
+
+/* the floating WhatsApp button steps aside in the Talk to us section, which has its own WhatsApp row */
+const waFloat = $(".wa-float"), contactSec = $("#contact")
+if (waFloat && contactSec) new IntersectionObserver((es) => es.forEach((e) => waFloat.classList.toggle("away", e.isIntersecting)), { threshold: .12 }).observe(contactSec)
