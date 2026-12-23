@@ -72,6 +72,11 @@ document.querySelectorAll("[data-shape]").forEach((s) =>
 
 /* ---------- Kannada text (matched against the English text on the page) ---------- */
 const KN = {
+    "Farm to your factory": "ಹೊಲದಿಂದ ನಿಮ್ಮ ಕಾರ್ಖಾನೆಗೆ",
+    "From direct farmer sourcing to final delivery, we ensure a reliable and transparent supply chain.": "ರೈತರಿಂದ ನೇರ ಖರೀದಿಯಿಂದ ಅಂತಿಮ ವಿತರಣೆಯವರೆಗೆ, ನಾವು ವಿಶ್ವಾಸಾರ್ಹ ಮತ್ತು ಪಾರದರ್ಶಕ ಪೂರೈಕೆ ಸರಪಳಿಯನ್ನು ಖಾತ್ರಿಪಡಿಸುತ್ತೇವೆ.",
+    "Direct farmer sourcing": "ರೈತರಿಂದ ನೇರ ಖರೀದಿ", "We procure agricultural commodities directly from farmers across our sourcing regions.": "ನಮ್ಮ ಖರೀದಿ ಪ್ರದೇಶಗಳಾದ್ಯಂತ ರೈತರಿಂದ ನೇರವಾಗಿ ಕೃಷಿ ಉತ್ಪನ್ನಗಳನ್ನು ಖರೀದಿಸುತ್ತೇವೆ.",
+    "End-to-end traceability": "ಆರಂಭದಿಂದ ಅಂತ್ಯದವರೆಗೆ ಪತ್ತೆಹಚ್ಚುವಿಕೆ", "We maintain transparency and traceability from farm procurement to final delivery.": "ಹೊಲದ ಖರೀದಿಯಿಂದ ಅಂತಿಮ ವಿತರಣೆಯವರೆಗೆ ಪಾರದರ್ಶಕತೆ ಮತ್ತು ಪತ್ತೆಹಚ್ಚುವಿಕೆಯನ್ನು ಕಾಪಾಡುತ್ತೇವೆ.",
+    "Sustainability is our vision": "ಸುಸ್ಥಿರತೆ ನಮ್ಮ ದೃಷ್ಟಿ", "We believe in responsible sourcing, supporting farming communities and building a sustainable agricultural supply chain.": "ಜವಾಬ್ದಾರಿಯುತ ಖರೀದಿ, ಕೃಷಿ ಸಮುದಾಯಗಳಿಗೆ ಬೆಂಬಲ ಮತ್ತು ಸುಸ್ಥಿರ ಕೃಷಿ ಪೂರೈಕೆ ಸರಪಳಿ ನಿರ್ಮಾಣದಲ್ಲಿ ನಾವು ನಂಬಿಕೆ ಇಟ್ಟಿದ್ದೇವೆ.",
     "Where we supply": "ನಾವು ಪೂರೈಸುವ ಸ್ಥಳಗಳು", "From Terakanambi to seven states.": "ತೇರಕಣಾಂಬಿಯಿಂದ ಏಳು ರಾಜ್ಯಗಳಿಗೆ.", "Terakanambi, Karnataka": "ತೇರಕಣಾಂಬಿ, ಕರ್ನಾಟಕ",
     "Kerala": "ಕೇರಳ", "Karnataka": "ಕರ್ನಾಟಕ", "Telangana": "ತೆಲಂಗಾಣ", "Gujarat": "ಗುಜರಾತ್", "Maharashtra": "ಮಹಾರಾಷ್ಟ್ರ",
     "Delivery": "ವಿತರಣೆ", "Where we deliver": "ನಾವು ತಲುಪಿಸುವ ಸ್ಥಳಗಳು",
@@ -120,11 +125,23 @@ while (tw.nextNode()) { tw.currentNode._o = tw.currentNode.nodeValue; nodes.push
 
 /* ---------- Products (English name, Kannada name, description x2, buyers x2, photo) ---------- */
 const P = [
-    ["Turmeric", "ಅರಿಶಿನ", "Gundlupet and Chamarajanagar are turmeric country, and we buy it straight from the growers here. Colour and strength you can rely on.", "ಗುಂಡ್ಲುಪೇಟೆ ಮತ್ತು ಚಾಮರಾಜನಗರ ಅರಿಶಿನದ ನಾಡು; ಇಲ್ಲಿನ ರೈತರಿಂದ ನೇರವಾಗಿ ಖರೀದಿಸುತ್ತೇವೆ. ನಂಬಬಹುದಾದ ಬಣ್ಣ ಮತ್ತು ಗುಣಮಟ್ಟ.", "Spice millers, oleoresin makers, pharmaceutical makers", "ಮಸಾಲೆ ಗಿರಣಿಗಳು, ಓಲಿಯೊರೆಸಿನ್ ಮತ್ತು ಔಷಧ ತಯಾರಕರು", "turmeric.webp"],
-    ["Sunflower seed", "ಸೂರ್ಯಕಾಂತಿ ಬೀಜ", "Clean seed for crushing and for eating.", "ಎಣ್ಣೆ ತೆಗೆಯಲು ಮತ್ತು ತಿನ್ನಲು ಶುದ್ಧ ಬೀಜ.", "Oil mills; snack, bakery and nutrition-bar makers", "ಎಣ್ಣೆ ಗಿರಣಿಗಳು; ಸ್ನ್ಯಾಕ್, ಬೇಕರಿ ಮತ್ತು ನ್ಯೂಟ್ರಿಷನ್ ಬಾರ್ ತಯಾರಕರು", "sunflower-seeds.webp"],
-    ["Horse gram", "ಹುರುಳಿ", "A hardy dryland pulse, long used in South Indian cooking and home remedies.", "ಒಣ ಭೂಮಿಯಲ್ಲಿ ಬೆಳೆಯುವ ಗಟ್ಟಿ ಕಾಳು; ದಕ್ಷಿಣ ಭಾರತದ ಅಡುಗೆ ಮತ್ತು ಮನೆಮದ್ದುಗಳಲ್ಲಿ ಬಳಕೆ.", "Wholesalers and food makers", "ಸಗಟು ವ್ಯಾಪಾರಿಗಳು ಮತ್ತು ಆಹಾರ ತಯಾರಕರು", "horse-gram.webp"],
-    ["Black-eyed pea", "ಅಲಸಂದೆ", "Cowpea, or alasande, clean and sorted for wholesale.", "ಸ್ವಚ್ಛ ಮತ್ತು ವಿಂಗಡಿಸಿದ ಅಲಸಂದೆ, ಸಗಟು ಮಾರಾಟಕ್ಕೆ.", "Wholesalers and food makers", "ಸಗಟು ವ್ಯಾಪಾರಿಗಳು ಮತ್ತು ಆಹಾರ ತಯಾರಕರು", "black-eyed-pea.webp"],
-    ["Jowar", "ಜೋಳ", "White sorghum, bought direct and packed to your order.", "ನೇರವಾಗಿ ಖರೀದಿಸಿದ ಬಿಳಿ ಜೋಳ, ನಿಮ್ಮ ಆರ್ಡರ್‌ಗೆ ತಕ್ಕ ಪ್ಯಾಕಿಂಗ್.", "Flour mills and food makers", "ಹಿಟ್ಟಿನ ಗಿರಣಿಗಳು ಮತ್ತು ಆಹಾರ ತಯಾರಕರು", "jowar.webp"]
+    ["Sunflower seeds", "ಸೂರ್ಯಕಾಂತಿ ಬೀಜ", "", "", "", "", "sunflower-seeds.webp", [
+        ["p", "Gundlupet sunflower seeds are recognised for their high oil content and quality, making them suitable for premium oil extraction.", "ಗುಂಡ್ಲುಪೇಟೆ ಸೂರ್ಯಕಾಂತಿ ಬೀಜಗಳು ಹೆಚ್ಚಿನ ಎಣ್ಣೆ ಅಂಶ ಮತ್ತು ಗುಣಮಟ್ಟಕ್ಕೆ ಹೆಸರಾಗಿದ್ದು, ಉತ್ತಮ ಎಣ್ಣೆ ತೆಗೆಯಲು ಸೂಕ್ತವಾಗಿವೆ."],
+        ["p", "The region is known for producing sunflower seeds with excellent oil-bearing characteristics and good grain quality.", "ಈ ಪ್ರದೇಶವು ಅತ್ಯುತ್ತಮ ಎಣ್ಣೆ ಗುಣ ಮತ್ತು ಉತ್ತಮ ಕಾಳಿನ ಗುಣಮಟ್ಟದ ಸೂರ್ಯಕಾಂತಿ ಬೀಜಗಳನ್ನು ಬೆಳೆಯಲು ಪ್ರಸಿದ್ಧವಾಗಿದೆ."]]],
+    ["Horsegram (Kulthi)", "ಹುರುಳಿ (ಕುಲ್ಥಿ)", "", "", "", "", "horse-gram.webp", [
+        ["p", "Horsegram is a traditional pulse known for its nutritional value and rich protein content.", "ಹುರುಳಿ ಒಂದು ಸಾಂಪ್ರದಾಯಿಕ ಕಾಳಾಗಿದ್ದು, ಪೌಷ್ಟಿಕ ಮೌಲ್ಯ ಮತ್ತು ಹೆಚ್ಚಿನ ಪ್ರೋಟೀನ್‌ಗೆ ಹೆಸರಾಗಿದೆ."],
+        ["p", "Carefully selected for its quality, cleanliness and good grain condition.", "ಗುಣಮಟ್ಟ, ಸ್ವಚ್ಛತೆ ಮತ್ತು ಉತ್ತಮ ಕಾಳಿನ ಸ್ಥಿತಿಗಾಗಿ ಎಚ್ಚರಿಕೆಯಿಂದ ಆಯ್ಕೆ ಮಾಡಲಾಗಿದೆ."],
+        ["p", "Widely used for food consumption and animal feed.", "ಆಹಾರವಾಗಿ ಮತ್ತು ಜಾನುವಾರು ಮೇವಾಗಿ ವ್ಯಾಪಕವಾಗಿ ಬಳಕೆಯಾಗುತ್ತದೆ."]]],
+    ["Turmeric", "ಅರಿಶಿನ", "", "", "", "", "turmeric.webp", [
+        ["p", "Gundlupet, Chamarajanagar, Thalavadi and Kollegala are well-known turmeric-growing regions.", "ಗುಂಡ್ಲುಪೇಟೆ, ಚಾಮರಾಜನಗರ, ತಾಳವಾಡಿ ಮತ್ತು ಕೊಳ್ಳೇಗಾಲ ಪ್ರಸಿದ್ಧ ಅರಿಶಿನ ಬೆಳೆಯುವ ಪ್ರದೇಶಗಳು."],
+        ["p", "Gundlupet turmeric is known for its rich dark-orange colour, natural aroma and good curcumin content. All our turmeric lots are selected for good ASTA colour value, with curcumin content of 3.5% and above.", "ಗುಂಡ್ಲುಪೇಟೆ ಅರಿಶಿನವು ಗಾಢ ಕಿತ್ತಳೆ ಬಣ್ಣ, ನೈಸರ್ಗಿಕ ಸುವಾಸನೆ ಮತ್ತು ಉತ್ತಮ ಕರ್ಕ್ಯುಮಿನ್ ಅಂಶಕ್ಕೆ ಹೆಸರಾಗಿದೆ. ನಮ್ಮ ಎಲ್ಲಾ ಅರಿಶಿನ ಲಾಟ್‌ಗಳನ್ನು ಉತ್ತಮ ಆಸ್ತಾ ಬಣ್ಣ ಮೌಲ್ಯಕ್ಕಾಗಿ ಆಯ್ಕೆ ಮಾಡಲಾಗುತ್ತದೆ, ಕರ್ಕ್ಯುಮಿನ್ ಅಂಶ 3.5% ಮತ್ತು ಅದಕ್ಕಿಂತ ಹೆಚ್ಚು."],
+        ["l", "Our Products", "ನಮ್ಮ ಉತ್ಪನ್ನಗಳು", [["Conventional Turmeric", "ಸಾಂಪ್ರದಾಯಿಕ ಅರಿಶಿನ"], ["IPM Turmeric", "ಐಪಿಎಂ ಅರಿಶಿನ"], ["Organic Turmeric", "ಸಾವಯವ ಅರಿಶಿನ"]]],
+        ["l", "Our Turmeric Varieties", "ನಮ್ಮ ಅರಿಶಿನ ತಳಿಗಳು", [["Prathibha", "ಪ್ರತಿಭಾ"], ["Pragati", "ಪ್ರಗತಿ"], ["Hybrid", "ಹೈಬ್ರಿಡ್"]]],
+        ["l", "Our Processing Varieties", "ನಮ್ಮ ಸಂಸ್ಕರಣಾ ವಿಧಗಳು", [["Unpolished", "ಪಾಲಿಶ್ ಮಾಡದ"], ["Single Polished", "ಒಂದು ಬಾರಿ ಪಾಲಿಶ್"], ["Double Polished", "ಎರಡು ಬಾರಿ ಪಾಲಿಶ್"]]]]],
+    ["Jowar (Sorghum)", "ಜೋಳ (ಸೋರ್ಗಮ್)", "", "", "", "", "jowar.webp", [
+        ["p", "Jowar is a traditional cereal crop valued for its grain quality and versatility.", "ಜೋಳ ಒಂದು ಸಾಂಪ್ರದಾಯಿಕ ಧಾನ್ಯ ಬೆಳೆಯಾಗಿದ್ದು, ಕಾಳಿನ ಗುಣಮಟ್ಟ ಮತ್ತು ಬಹುಉಪಯೋಗಕ್ಕೆ ಮೌಲ್ಯಯುತವಾಗಿದೆ."],
+        ["l", "Our Varieties", "ನಮ್ಮ ತಳಿಗಳು", [["Traditional Jowar", "ಸಾಂಪ್ರದಾಯಿಕ ಜೋಳ"], ["Hybrid Jowar", "ಹೈಬ್ರಿಡ್ ಜೋಳ"]]],
+        ["p", "Widely used for food consumption, flour production and livestock feed.", "ಆಹಾರ, ಹಿಟ್ಟು ತಯಾರಿಕೆ ಮತ್ತು ಜಾನುವಾರು ಮೇವಾಗಿ ವ್ಯಾಪಕವಾಗಿ ಬಳಕೆಯಾಗುತ್ತದೆ."]]]
 ]
 const PACK = [["Jute bags", "ಗೋಣಿಚೀಲ"], ["Polypropylene bags", "ಪಾಲಿಪ್ರೊಪಿಲೀನ್ ಚೀಲ"], ["Multi-layer paper bags", "ಬಹುಪದರದ ಪೇಪರ್ ಚೀಲ"]]
 const L = () => (lang === "kn" ? 1 : 0)
@@ -139,7 +156,16 @@ function pick(animate) {
     const p = P[cur], k = L()
     bars.forEach((b, i) => { b.querySelector(".lab").textContent = P[i][k]; b.setAttribute("aria-label", P[i][k]) })
     $("#hn").textContent = `0${cur + 1} / 0${P.length}`
-    $("#hname").textContent = p[k]; $("#hdesc").textContent = p[2 + k]; $("#hbuy").textContent = p[4 + k]
+    $("#hname").textContent = p[k]
+    const body = $("#hbody"); body.textContent = ""
+    for (const b of p[7]) {
+        if (b[0] === "p") { const e = document.createElement("p"); e.textContent = b[1 + k]; body.append(e) }
+        else {
+            const t = document.createElement("h4"), ul = document.createElement("ul"); t.textContent = b[1 + k]; ul.className = "hl"
+            b[3].forEach((it) => { const li = document.createElement("li"); li.textContent = it[k]; ul.append(li) })
+            body.append(t, ul)
+        }
+    }
     if (animate) { hud.classList.remove("swap"); void hud.offsetWidth; hud.classList.add("swap") }
 }
 

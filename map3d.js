@@ -31,7 +31,7 @@ function start() {
     renderer.setClearColor(0x000000, 0)
     renderer.outputColorSpace = THREE.SRGBColorSpace
     const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(38, 1, .1, 300)
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x1a2455, 1.1))
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x0b3a66, 1.1))
     const sun = new THREE.DirectionalLight(0xfff3d6, 1.5); sun.position.set(-6, 14, 8); scene.add(sun)
     const pivot = new THREE.Group(), world = new THREE.Group()
     pivot.add(world); scene.add(pivot)
@@ -40,7 +40,7 @@ function start() {
     const mats = {}
     for (const [name, rings] of Object.entries(STATES)) {
         const hi = name in DEST, depth = hi ? HI_H : CTX_H
-        const mat = new THREE.MeshStandardMaterial({ color: hi ? 0x8a6200 : 0x151d47, emissive: 0xf0b323, emissiveIntensity: hi ? .22 : 0, roughness: .75, metalness: .1 })
+        const mat = new THREE.MeshStandardMaterial({ color: hi ? 0x3aa655 : 0x2a6b3f, emissive: 0x9be564, emissiveIntensity: hi ? .1 : 0, roughness: .75, metalness: .1 })
         mats[name] = mat
         for (const ring of rings) {
             const shape = new THREE.Shape(ring.map(([lo, la]) => new THREE.Vector2(X(lo / 100), la / 100 - LAT0)))
@@ -49,18 +49,20 @@ function start() {
             world.add(new THREE.Mesh(geo, mat))
             const pts = ring.map(([lo, la]) => new THREE.Vector3(X(lo / 100), depth + .004, Z(la / 100)))
             world.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts),
-                new THREE.LineBasicMaterial({ color: hi ? 0xf0b323 : 0x33437f, transparent: true, opacity: hi ? .95 : .7 })))
+                new THREE.LineBasicMaterial({ color: hi ? 0xd7f7bd : 0x4a9a63, transparent: true, opacity: hi ? .95 : .7 })))
         }
     }
     const centre = new THREE.Box3().setFromObject(world).getCenter(new THREE.Vector3())
     world.position.set(-centre.x, 0, -centre.z)
-    const grid = new THREE.GridHelper(48, 48, 0x2b3a7a, 0x182150)
-    grid.position.set(centre.x, -.02, centre.z); grid.material.transparent = true; grid.material.opacity = .5
+    const grid = new THREE.GridHelper(48, 48, 0x6db0ff, 0x3a7fd6)
+    grid.position.set(centre.x, -.02, centre.z); grid.material.transparent = true; grid.material.opacity = .3
     world.add(grid)
+    const sea = new THREE.Mesh(new THREE.PlaneGeometry(160, 160).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x1a62c4, roughness: .3, metalness: .25 }))
+    sea.position.set(centre.x, -.06, centre.z); world.add(sea)
 
     /* trucks */
-    const gold = new THREE.MeshStandardMaterial({ color: 0xf0b323, roughness: .5, metalness: .1 })
-    const white = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .4 })
+    const gold = new THREE.MeshStandardMaterial({ color: 0xe03131, roughness: .45, metalness: .15 })   // trailer: red
+    const white = new THREE.MeshStandardMaterial({ color: 0xb02525, roughness: .4, metalness: .15 })   // cab: deeper red
     const dark = new THREE.MeshStandardMaterial({ color: 0x111633, roughness: .8 })
     const wheelGeo = new THREE.CylinderGeometry(.08, .08, .08, 14).rotateX(Math.PI / 2)
     function makeTruck() {
@@ -150,7 +152,7 @@ function start() {
             r.truck.scale.setScalar(1.3 * Math.max(.001, s))
             const dwell = ph >= TRAVEL && ph <= DWELL_END, pulse = dwell ? (ph - TRAVEL) / (DWELL_END - TRAVEL) : 0
             r.ring.scale.setScalar(1 + pulse * 2.5); r.ring.material.opacity = dwell ? (1 - pulse) * .9 : 0
-            r.mat.emissiveIntensity += ((dwell ? .9 : .22) - r.mat.emissiveIntensity) * .1
+            r.mat.emissiveIntensity += ((dwell ? .55 : .1) - r.mat.emissiveIntensity) * .1
             if (r.li) r.li.classList.toggle("on", dwell)
         }
         pivot.updateMatrixWorld(true); camera.updateMatrixWorld()

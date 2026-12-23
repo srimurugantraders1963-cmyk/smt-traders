@@ -1,116 +1,138 @@
-// Gallery tunnel: slabs of product photos and colour fly past as you move through a grid tunnel.
-// Ported from the Framer "Gallery Tunnel" component to plain Three.js.
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sri Murugan Traders | Turmeric, seed and pulse supply from Gundlupet</title>
+<meta name="description" content="Sri Murugan Traders, Terakanambi. Turmeric, sunflower seeds, horsegram and jowar, bought from farmers and delivered across India since 1998." />
+<meta name="theme-color" content="#070b1c" />
+<link rel="icon" href="images/smt-logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;900&family=Hind:wght@400;600&family=Noto+Sans+Kannada:wght@400;600;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body class="intro">
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="cur" aria-hidden="true"></div>
+<div class="intro-cap" aria-hidden="true">Sri Murugan Traders</div>
 
-const TW = 2, TH = 1.8, SD = 1, NS = 15, LR = .003, S2Z = .05, CHASE = .1, FADE_IN = 1, FOG_FAR = NS * SD * .95
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches
+<header class="bar">
+  <a class="logo" href="#top" aria-label="Sri Murugan Traders, back to top"><img src="images/smt-logo.svg" data-logo alt="" width="105" height="40" /><span>Sri Murugan Traders</span></a>
+  <nav id="mainNav" aria-label="Main">
+    <a href="#about">About</a><a href="#explore">Products</a><a href="#quote">Get a price</a><a href="#supply">Where we supply</a><a href="#contact">Contact</a>
+    <a class="nav-call" href="tel:+917619355182">Call now</a>
+  </nav>
+  <div class="tools"><button class="tool" id="lang" type="button" aria-label="Switch language">ಕನ್ನಡ</button><button class="tool" id="theme" type="button" aria-label="Switch colour mode">Dark</button></div>
+  <a class="call mag" href="tel:+917619355182">Call now</a>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
 
-function mountTunnel(frame, canvas, o) {
-    const c = { images: [], colors: ["#f0b323", "#ffffff", "#1f2c5f"], background: "#070b1c", lineColor: "#b0b0b0", lineOpacity: 50, grid: 4, speed: 100, boost: 100, fade: 100, cursor: null, ...o }
-    let renderer
-    try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance" }) } catch { return null }
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2))
-    const scene = new THREE.Scene(), bg = new THREE.Color(c.background)
-    scene.background = bg
-    scene.fog = new THREE.Fog(bg, Math.min(FOG_FAR * (1 - c.fade / 100), FOG_FAR - .01), FOG_FAR)
-    const camera = new THREE.PerspectiveCamera(45, 1, 1, 1000)
-    const lineMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(c.lineColor), transparent: true, opacity: c.lineOpacity / 100 })
-    const fading = [], loader = new THREE.TextureLoader()
-    let imageIndex = 0, colorIndex = 0, populateIndex = 0, scrollPos = 0, raf = 0, last = 0, pressed = false, visible = true
+<main id="top">
+  <section class="hero" data-shape="wave">
+    <div class="hero-copy">
+    <h1>Turmeric, seed and pulses, from the farms around Gundlupet.</h1>
+    <p class="lead">Turmeric, seed and pulses bought from the farms around us and shipped to mills and makers across India.</p>
+    <div class="row"><a class="talk-btn mag" id="talkBtn" href="#contact"><span>Talk to us</span><i aria-hidden="true">→</i></a></div>
+    <dl class="stats"><div><dt>Years in business</dt><dd data-to="years">28</dd></div><div><dt>Crops supplied</dt><dd data-to="4">4</dd></div></dl>
+    </div>
+    <div class="stamp-wrap"><img class="hero-logo" src="images/smt-logo.svg" data-logo alt="Sri Murugan Traders: From farm to your factory" width="837" height="318" /></div>
+  </section>
 
-    const hw = TW / 2, hh = TH / 2, cols = c.grid, rows = c.grid, colW = TW / cols, rowH = TH / rows
-    const geoFloor = new THREE.PlaneGeometry(colW, SD), geoWall = new THREE.PlaneGeometry(SD, rowH)
-    const line = (a, b) => new THREE.TubeGeometry(new THREE.LineCurve3(new THREE.Vector3(0, 0, 0), new THREE.Vector3(a, b, -SD * (a === 0 && b === 0 ? 1 : 0))), 1, LR, 8)
-    const tubeZ = new THREE.TubeGeometry(new THREE.LineCurve3(new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 0, -SD)), 1, LR, 8)
-    const tubeX = new THREE.TubeGeometry(new THREE.LineCurve3(new THREE.Vector3(0, 0, 0), new THREE.Vector3(TW, 0, 0)), 1, LR, 8)
-    const tubeY = new THREE.TubeGeometry(new THREE.LineCurve3(new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, TH, 0)), 1, LR, 8)
+  <section id="about" class="tunnel-sec" data-shape="helix" aria-labelledby="t0">
+    <div class="about-head">
+      <p class="kicker">About us</p>
+      <h2 id="t0">Sri Murugan Traders welcomes you.</h2>
+    </div>
+    <div class="stage" id="aboutStage">
+      <canvas id="tunnelCanvas" aria-hidden="true"></canvas>
+      <div class="about-cards">
+        <p class="about-p">Sri Murugan Traders is a supplier company founded by Mr. Dharma Raj V E (Sundar Raj) in Terakanambi, Gundlupet Taluk, Karnataka, India. We are professional suppliers of turmeric, sunflower seeds, pulses and grains, with a focus on quality, safety and timely delivery.</p>
+        <p class="about-p">With over two decades of experience, we understand the business well. We are passionate professionals with a hands-on approach, and we work to keep our promise and deliver satisfaction. We guarantee the best quality in our products because sourcing, packaging and delivery all take place at our company.</p>
+      </div>
+      <div class="tunnel-cursor" id="tunnelCursor" aria-hidden="true">Hold to fly faster</div>
+    </div>
+  </section>
 
-    const colorMats = c.colors.map((hex) => new THREE.MeshBasicMaterial({ color: new THREE.Color(hex), side: THREE.DoubleSide }))
-    const imageMats = c.images.map((url) => {
-        const mat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, side: THREE.DoubleSide })
-        loader.load(url, (tex) => {
-            tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false; tex.colorSpace = THREE.SRGBColorSpace
-            mat.map = tex; mat.needsUpdate = true; fading.push(mat); kick()
-        }, undefined, () => { }) // a missing photo just leaves a blank slab
-        return mat
-    })
+  <section id="explore" class="sec" data-shape="torus" aria-labelledby="t1">
+    <h2 id="t1">What we supply</h2>
+    <div class="mc" id="mc" role="group" aria-label="Our products"></div>
+    <div class="explore">
+      <div class="hud" id="hud" role="tabpanel" aria-live="polite">
+        <p class="hud-n" id="hn"></p>
+        <h3 id="hname"></h3>
+        <div class="hbody" id="hbody"></div>
+        <a class="btn ghost" id="hreq" href="#quote">Request a sample</a>
+      </div>
+    </div>
+    <p class="note">Need something else? We trade other pulses and grains through the season. <a href="tel:+917619355182">Call and ask.</a></p>
+  </section>
 
-    const tube = (geo, x, y) => { const m = new THREE.Mesh(geo, lineMat); m.position.set(x, y, 0); return m }
-    const SLOTS = [], z0 = -SD / 2
-    for (let i = 0; i < cols; i++) {
-        const x = -hw + i * colW + colW / 2
-        SLOTS.push({ geo: geoFloor, pos: new THREE.Vector3(x, -hh, z0), rot: new THREE.Euler(-Math.PI / 2, 0, 0) })
-        SLOTS.push({ geo: geoFloor, pos: new THREE.Vector3(x, hh, z0), rot: new THREE.Euler(Math.PI / 2, 0, 0) })
-    }
-    for (let i = 0; i < rows; i++) {
-        const y = -hh + i * rowH + rowH / 2
-        SLOTS.push({ geo: geoWall, pos: new THREE.Vector3(-hw, y, z0), rot: new THREE.Euler(0, Math.PI / 2, 0) })
-        SLOTS.push({ geo: geoWall, pos: new THREE.Vector3(hw, y, z0), rot: new THREE.Euler(0, -Math.PI / 2, 0) })
-    }
+  <section id="quote" class="sec" data-shape="wave" aria-labelledby="t3">
+    <h2 id="t3">Get a price in one message</h2>
+    <p class="lead2">Pick what you need. We write the message and open WhatsApp for you.</p>
+    <div class="builder">
+      <fieldset><legend>Your details</legend><div class="two"><input id="qm" type="text" placeholder="Your name" aria-label="Your name" /><input id="qo" type="text" placeholder="Company" aria-label="Company" /></div></fieldset>
+      <fieldset><legend>Product</legend><div class="chips" id="cp"></div></fieldset>
+      <fieldset><legend>Quantity</legend><div class="qty"><input id="qn" type="number" min="1" value="10" aria-label="Quantity" /><select id="qu" aria-label="Unit"><option>quintal</option><option>tonne</option><option>kg</option></select></div></fieldset>
+      <fieldset><legend>Packing</legend><div class="chips" id="ck"></div></fieldset>
+      <fieldset><legend>Deliver to</legend><input id="qc" type="text" placeholder="Your city" aria-label="City" /></fieldset>
+      <fieldset><legend>Notes</legend><input id="qt" type="text" placeholder="Notes (optional)" aria-label="Notes" /></fieldset>
+      <div class="preview"><p id="pv"></p><a id="send" class="btn mag" target="_blank" rel="noopener" href="#">Send on WhatsApp</a></div>
+    </div>
+  </section>
 
-    function populate(group) {
-        const takes = populateIndex++ % 2 === 0
-        for (const slab of group.userData.slabs) {
-            if (!takes || Math.random() > .5) { slab.visible = false; continue }
-            slab.visible = true
-            if (Math.random() > .5 || !imageMats.length) slab.material = colorMats[(5 * colorIndex++) % colorMats.length]
-            else slab.material = imageMats[(3 * imageIndex++) % imageMats.length]
-        }
-    }
-    function createSegment(z) {
-        const g = new THREE.Group(); g.position.z = z
-        for (let i = 0; i <= cols; i++) { const x = -hw + i * colW; g.add(tube(tubeZ, x, -hh)); g.add(tube(tubeZ, x, hh)) }
-        for (let i = 1; i < rows; i++) { const y = -hh + i * rowH; g.add(tube(tubeZ, -hw, y)); g.add(tube(tubeZ, hw, y)) }
-        g.add(tube(tubeX, -hw, -hh)); g.add(tube(tubeX, -hw, hh)); g.add(tube(tubeY, -hw, -hh)); g.add(tube(tubeY, hw, -hh))
-        g.userData.slabs = SLOTS.map((s) => {
-            const m = new THREE.Mesh(s.geo, colorMats[0]); m.position.copy(s.pos); m.rotation.copy(s.rot); m.visible = false; g.add(m); return m
-        })
-        populate(g); return g
-    }
-    const segments = Array.from({ length: NS }, (_, i) => { const g = createSegment(-i * SD); scene.add(g); return g })
+  <section id="journey" class="sec" data-shape="helix" aria-labelledby="t2">
+    <h2 id="t2">Farm to your factory</h2>
+    <p class="lead2">From direct farmer sourcing to final delivery, we ensure a reliable and transparent supply chain.</p>
+    <div class="track"><i id="fill"></i>
+      <ol>
+        <li><h3>Direct farmer sourcing</h3><p>We procure agricultural commodities directly from farmers across our sourcing regions.</p></li>
+        <li><h3>End-to-end traceability</h3><p>We maintain transparency and traceability from farm procurement to final delivery.</p></li>
+        <li><h3>Sustainability is our vision</h3><p>We believe in responsible sourcing, supporting farming communities and building a sustainable agricultural supply chain.</p></li>
+      </ol>
+    </div>
+  </section>
 
-    const resize = () => {
-        const w = Math.max(1, frame.clientWidth), h = Math.max(1, frame.clientHeight)
-        camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h, false)
-        kick()
-    }
-    function animate(now) {
-        raf = 0
-        const dt = last ? Math.min((now - last) / 1000, 1 / 30) : 1 / 60; last = now
-        if (visible && !reduce) scrollPos += pressed ? c.boost / 10 : c.speed / 100
-        camera.position.z += CHASE * (-S2Z * scrollPos - camera.position.z)
-        const span = NS * SD, z = camera.position.z
-        for (const seg of segments) {
-            if (seg.position.z > z + SD) {
-                seg.position.z = Math.min(...segments.map((s) => s.position.z)) - SD; populate(seg)
-            } else if (seg.position.z < z - span - SD) {
-                seg.position.z = Math.max(...segments.map((s) => s.position.z)) + SD; populate(seg)
-            }
-        }
-        for (let i = fading.length - 1; i >= 0; i--) {
-            const m = fading[i]; m.opacity = Math.min(1, m.opacity + dt / FADE_IN)
-            if (m.opacity >= 1) fading.splice(i, 1)
-        }
-        if (visible) renderer.render(scene, camera)
-        if (!reduce || fading.length) kick()
-    }
-    function kick() { if (!raf) raf = requestAnimationFrame(animate) }
-    new ResizeObserver(resize).observe(frame)
-    new IntersectionObserver((es) => es.forEach((e) => { visible = e.isIntersecting; if (visible) kick() })).observe(frame)
-    resize()
+  <section id="supply" class="supply-sec" data-shape="wave" aria-labelledby="t7">
+    <div class="supply-grid">
+      <div class="supply-copy">
+        <h2 id="t7">Where we supply</h2>
+        <p class="lead2">From Terakanambi to seven states.</p>
+        <ol class="supply-list" id="supplyList" aria-label="States we supply">
+          <li><span class="n">01</span><span class="t">Kerala</span></li>
+          <li><span class="n">02</span><span class="t">Tamil Nadu</span></li>
+          <li><span class="n">03</span><span class="t">Karnataka</span></li>
+          <li><span class="n">04</span><span class="t">Andhra Pradesh</span></li>
+          <li><span class="n">05</span><span class="t">Telangana</span></li>
+          <li><span class="n">06</span><span class="t">Gujarat</span></li>
+          <li><span class="n">07</span><span class="t">Maharashtra</span></li>
+        </ol>
+      </div>
+      <div>
+        <div class="map-stage" id="mapStage"><canvas id="mapCanvas" aria-hidden="true"></canvas><div class="map-labels" id="mapLabels" aria-hidden="true"></div></div>
+        <p class="map-hint">Drag to turn the map.</p>
+      </div>
+    </div>
+  </section>
 
-    /* press to fly faster, plus the cursor label from the original */
-    const cur = c.cursor
-    frame.addEventListener("pointerdown", () => { pressed = true; if (cur) cur.style.transform = "translate(0%,-100%) scale(.85)" })
-    addEventListener("pointerup", () => { pressed = false; if (cur) cur.style.transform = "translate(0%,-100%) scale(1)" })
-    if (cur) {
-        frame.addEventListener("pointermove", (e) => { const r = frame.getBoundingClientRect(); cur.style.left = e.clientX - r.left + "px"; cur.style.top = e.clientY - r.top + "px" })
-        frame.addEventListener("pointerenter", () => (cur.style.opacity = "1"))
-        frame.addEventListener("pointerleave", () => { pressed = false; cur.style.opacity = "0" })
-    }
-    return { setSpeed: (v) => (c.speed = v) }
-}
-
-const IMGS = ["turmeric", "sunflower-seeds", "horse-gram", "black-eyed-pea", "jowar"].map((f) => `images/${f}.webp`)
-const about = document.getElementById("aboutStage"), aboutCv = document.getElementById("tunnelCanvas")
-if (about && aboutCv) mountTunnel(about, aboutCv, { images: IMGS, grid: 4, cursor: document.getElementById("tunnelCursor") })
+  <section id="contact" class="sec short" data-shape="torus" aria-labelledby="t4">
+    <h2 id="t4">Talk to us</h2>
+    <p class="lead2">The quickest way to get a price is a phone call or a WhatsApp message.</p>
+    <ul class="talk" role="list">
+      <li><a class="trow" href="tel:+917619355182"><span class="k">Call</span><span class="big">+91 76193 55182<span class="sub">Kishore Kumar S</span></span><span class="arr" aria-hidden="true">→</span></a></li>
+      <li><a class="trow" href="https://wa.me/917619355182" target="_blank" rel="noopener"><span class="k">WhatsApp</span><span class="big">Send a message<span class="sub">+91 76193 55182</span></span><span class="arr" aria-hidden="true">→</span></a></li>
+      <li><a class="trow" href="mailto:srimurugan1963@gmail.com"><span class="k">Email</span><span class="big em">srimurugan1963@gmail.com</span><span class="arr" aria-hidden="true">→</span></a></li>
+      <li><a class="trow" href="https://maps.app.goo.gl/QGe2K8LC984cFqKV7?g_st=aw" target="_blank" rel="noopener" aria-label="Open Sri Murugan Traders in Google Maps"><span class="k">Visit</span><span class="big">Terakanambi, Karnataka<span class="sub">Sri Murugan Traders, Lingayath Street, Terakanambi, Karnataka 571123</span></span><span class="arr pinbtn" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span></a></li>
+    </ul>
+    <p class="biz">GSTIN 29AHSPL9609F1ZP</p>
+  </section>
+</main>
+<footer class="foot">&copy; <span id="yr">2026</span> Sri Murugan Traders, Terakanambi</footer>
+<a class="wa-float mag" href="https://wa.me/917619355182" target="_blank" rel="noopener">WhatsApp</a>
+<script src="logo-data.js" defer></script>
+<script src="script.js" defer></script>
+<script type="module" src="tunnel.js"></script>
+<script type="module" src="map3d.js"></script>
+</body>
+</html>
