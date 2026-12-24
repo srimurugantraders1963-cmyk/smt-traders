@@ -1,7 +1,11 @@
 // "Where we supply": a low-poly 3D map of western and southern India with trucks driving
 // from Terakanambi to each state we deliver to. State outlines come from mapdata.js.
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
 import { STATES } from "./mapdata.js"
+
+let THREE = null   // the 3D library: bundled file first, public CDN as a backup
+try { THREE = await import("./three.module.min.js") } catch {
+    try { THREE = await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js") } catch { }
+}
 
 const stage = document.getElementById("mapStage"), cv = document.getElementById("mapCanvas"), labelsEl = document.getElementById("mapLabels")
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -22,7 +26,7 @@ const LON0 = 76.5, LAT0 = 16, KX = Math.cos(LAT0 * D2R)
 const X = (lon) => (lon - LON0) * KX, Z = (lat) => -(lat - LAT0)
 const HI_H = .38, CTX_H = .14, PERIOD = 8.5, TRAVEL = .68, DWELL_END = .93
 
-if (stage && cv) start()
+if (THREE && stage && cv) start()
 
 function start() {
     let renderer

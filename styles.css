@@ -257,3 +257,14 @@ box-shadow:0 10px 34px rgba(154,101,0,.22),inset 0 1px 0 rgba(255,255,255,.95),i
 /* logo images keep their shape even for an SVG without a fixed size */
 .logo img{aspect-ratio:837/318;object-fit:contain}
 .hero-logo{aspect-ratio:837/318;object-fit:contain}
+
+/* a designed backdrop for the About window, shown until (or if) the 3D tunnel starts */
+.stage{background:radial-gradient(ellipse at 50% 50%,#1a2a66 0%,#0b1234 45%,#070b1c 75%),#070b1c}
+.stage::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 11.5%,rgba(240,179,35,.10) 11.5% 11.7%),repeating-linear-gradient(0deg,transparent 0 13%,rgba(240,179,35,.10) 13% 13.2%)}
+
+/* logo = the wordmark text only */
+.logo img{height:44px;width:auto;aspect-ratio:1084/189;object-fit:contain}
+.hero-logo{aspect-ratio:1084/189;padding:2.2rem 2rem}
+@media (max-width:480px){.logo img{height:34px}}
+.logo img{background:none;padding:0;border-radius:0}
+.hero-logo{aspect-ratio:auto;height:auto;width:min(100%,600px);padding:1.8rem 1.6rem}
