@@ -268,3 +268,14 @@ box-shadow:0 10px 34px rgba(154,101,0,.22),inset 0 1px 0 rgba(255,255,255,.95),i
 @media (max-width:480px){.logo img{height:34px}}
 .logo img{background:none;padding:0;border-radius:0}
 .hero-logo{aspect-ratio:auto;height:auto;width:min(100%,600px);padding:1.8rem 1.6rem}
+
+address.biz{font-style:normal;line-height:1.7}
+.biz strong{color:var(--ice)}
+
+/* managing director card (inside the dark About section) */
+.md-card{max-width:1180px;margin:2rem auto 0;display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:2rem;align-items:center;padding:1.2rem;border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.04)}
+.md-photo{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top;border-radius:16px}
+.md-body h3{margin:.2rem 0 .4rem;font:900 clamp(2rem,4vw,3.2rem)/1 var(--st);text-transform:uppercase;color:#fff}
+.md-line{color:var(--dim)}
+.md-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.3rem}
+@media (max-width:700px){.md-card{grid-template-columns:1fr}.md-photo{max-width:320px}}
