@@ -34,9 +34,9 @@ function endIntro() {
     setShape(want)
 }
 if (intro) {
-    const go = () => { textShape("SMT"); setTimeout(endIntro, 2000) }
+    const go = () => { textShape("SMT"); setTimeout(endIntro, 4000) }       // intro length: 4 seconds
     document.fonts.load("900 150px 'Big Shoulders Stencil Display'").then(go, go)
-    setTimeout(endIntro, 4000)
+    setTimeout(endIntro, 7000)         // safety net only, in case fonts are slow
 } else { document.body.classList.remove("intro"); countUp() }
 
 function size() { DPR = Math.min(devicePixelRatio || 1, 2); W = cv.width = innerWidth * DPR; H = cv.height = innerHeight * DPR }
@@ -72,6 +72,11 @@ document.querySelectorAll("[data-shape]").forEach((s) =>
 
 /* ---------- Kannada text (matched against the English text on the page) ---------- */
 const KN = {
+    "From farm to your factory": "ಹೊಲದಿಂದ ನಿಮ್ಮ ಕಾರ್ಖಾನೆಗೆ", "Sunflower Seeds": "ಸೂರ್ಯಕಾಂತಿ ಬೀಜ", "Pulses": "ಕಾಳುಗಳು",
+    "Directly Sourced. Reliably Supplied.": "ನೇರವಾಗಿ ಖರೀದಿ. ವಿಶ್ವಾಸಾರ್ಹ ಪೂರೈಕೆ.",
+    "Connecting farming communities across Gundlupet with mills, processors and manufacturers throughout India.": "ಗುಂಡ್ಲುಪೇಟೆಯಾದ್ಯಂತದ ರೈತ ಸಮುದಾಯಗಳನ್ನು ದೇಶಾದ್ಯಂತದ ಗಿರಣಿಗಳು, ಸಂಸ್ಕರಣಾ ಘಟಕಗಳು ಮತ್ತು ತಯಾರಕರೊಂದಿಗೆ ಜೋಡಿಸುತ್ತೇವೆ.",
+    "Committed to quality agricultural sourcing, trusted partnerships and dependable supply.": "ಗುಣಮಟ್ಟದ ಕೃಷಿ ಖರೀದಿ, ವಿಶ್ವಾಸಾರ್ಹ ಪಾಲುದಾರಿಕೆ ಮತ್ತು ನಂಬಿಕಸ್ಥ ಪೂರೈಕೆಗೆ ನಾವು ಬದ್ಧರಾಗಿದ್ದೇವೆ.",
+    "Quality sourcing. Trusted partnerships. Reliable supply.": "ಗುಣಮಟ್ಟದ ಖರೀದಿ. ವಿಶ್ವಾಸಾರ್ಹ ಪಾಲುದಾರಿಕೆ. ನಂಬಿಕಸ್ಥ ಪೂರೈಕೆ.",
     "Managing Director": "ಆಡಳಿತ ನಿರ್ದೇಶಕರು", "Connect on LinkedIn": "ಲಿಂಕ್ಡ್‌ಇನ್‌ನಲ್ಲಿ ಸಂಪರ್ಕಿಸಿ", "LinkedIn": "ಲಿಂಕ್ಡ್‌ಇನ್", "Find us on LinkedIn": "ಲಿಂಕ್ಡ್‌ಇನ್‌ನಲ್ಲಿ ನಮ್ಮನ್ನು ಹುಡುಕಿ",
     "Farm to your factory": "ಹೊಲದಿಂದ ನಿಮ್ಮ ಕಾರ್ಖಾನೆಗೆ",
     "From direct farmer sourcing to final delivery, we ensure a reliable and transparent supply chain.": "ರೈತರಿಂದ ನೇರ ಖರೀದಿಯಿಂದ ಅಂತಿಮ ವಿತರಣೆಯವರೆಗೆ, ನಾವು ವಿಶ್ವಾಸಾರ್ಹ ಮತ್ತು ಪಾರದರ್ಶಕ ಪೂರೈಕೆ ಸರಪಳಿಯನ್ನು ಖಾತ್ರಿಪಡಿಸುತ್ತೇವೆ.",
