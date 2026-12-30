@@ -34,9 +34,9 @@ function endIntro() {
     setShape(want)
 }
 if (intro) {
-    const go = () => { textShape("SMT"); setTimeout(endIntro, 4000) }       // intro length: 4 seconds
+    const go = () => { textShape("SMT"); setTimeout(endIntro, 2000) }       // intro length: 2 seconds
     document.fonts.load("900 150px 'Big Shoulders Stencil Display'").then(go, go)
-    setTimeout(endIntro, 7000)         // safety net only, in case fonts are slow
+    setTimeout(endIntro, 4000)         // safety net only, in case fonts are slow
 } else { document.body.classList.remove("intro"); countUp() }
 
 function size() { DPR = Math.min(devicePixelRatio || 1, 2); W = cv.width = innerWidth * DPR; H = cv.height = innerHeight * DPR }

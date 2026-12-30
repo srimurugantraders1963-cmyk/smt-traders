@@ -98,7 +98,7 @@ body.intro .intro-cap{opacity:1;transition-delay:.7s}
 
 /* the sack stamp */
 .stamp-wrap{container-type:inline-size;display:flex;justify-content:center;padding:1rem}
-.stamp{transform:rotate(-4deg);animation:press .6s cubic-bezier(.2,.9,.3,1.2) 4.2s both}
+.stamp{transform:rotate(-4deg);animation:press .6s cubic-bezier(.2,.9,.3,1.2) 2.2s both}
 .stamp-ink{display:flex;flex-direction:column;width:min(100%,460px);padding:clamp(1rem,5cqi,2rem) clamp(1.1rem,6cqi,2.5rem);border:5px solid var(--haldi);outline:2px solid var(--haldi);outline-offset:7px;color:var(--haldi);font-family:var(--st);text-transform:uppercase;line-height:.88}
 .stamp-big{font-weight:900;font-size:clamp(2.6rem,19cqi,6.4rem)}
 .stamp-rule{display:block;height:5px;margin:.9rem 0 .8rem;background:var(--haldi)}
@@ -221,7 +221,7 @@ box-shadow:0 10px 34px rgba(154,101,0,.22),inset 0 1px 0 rgba(255,255,255,.95),i
 .cur.on{opacity:1}
 
 /* hero logo, delivery map */
-.hero-logo{display:block;width:min(100%,560px);height:auto;border-radius:24px;background:#fff;padding:clamp(.6rem,2vw,1.2rem);box-shadow:0 20px 60px rgba(31,44,95,.16),0 0 0 1px var(--line);animation:pop .6s cubic-bezier(.2,.9,.3,1.2) 4.2s both}
+.hero-logo{display:block;width:min(100%,560px);height:auto;border-radius:24px;background:#fff;padding:clamp(.6rem,2vw,1.2rem);box-shadow:0 20px 60px rgba(31,44,95,.16),0 0 0 1px var(--line);animation:pop .6s cubic-bezier(.2,.9,.3,1.2) 2.2s both}
 @keyframes pop{0%{transform:scale(1.08);opacity:0}100%{transform:none;opacity:1}}
 .map-hint{margin-top:1rem;text-align:center;color:var(--dim);font-size:.95rem}
 
